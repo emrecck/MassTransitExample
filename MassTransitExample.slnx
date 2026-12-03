@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MassTransit.Consumer/MassTransit.Consumer.csproj" />
+  <Project Path="MassTransit.Producer/MassTransit.Producer.csproj" />
+  <Project Path="MassTransit.SharedBus/MassTransit.SharedBus.csproj" />
+</Solution>
