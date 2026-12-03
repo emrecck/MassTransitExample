@@ -6,13 +6,13 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();
 builder.Services.AddMassTransit(x =>
 {
-    x.AddConsumer<ExampleMessageEventConsumer>();
+    x.AddConsumer<RequestResponsePatternMessageConsumer>();
     x.UsingRabbitMq((context, cfg) =>
     {
         cfg.Host("amqps://galurssz:OVn638Gdlev6jfZWeXAcW6SvlDW_SDyt@cougar.rmq.cloudamqp.com/galurssz");
-        cfg.ReceiveEndpoint("example-message-event-queue", e =>
+        cfg.ReceiveEndpoint("request-queue", e =>
         {
-            e.ConfigureConsumer<ExampleMessageEventConsumer>(context);
+            e.ConfigureConsumer<RequestResponsePatternMessageConsumer>(context);
         });
     });
 });
